@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-torifune
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.torifunecarbonvehicle.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-torifune")
+  (:iri-base "https://itonami.cloud/ns/torifune-carbon-vehicle#")
+
+  (class :torifune-carbon-vehicle/AmaVehicle
+    (:extends [:kotoba/Resource])
+    (:implements [:torifune-carbon-vehicle/DomainGovernedArtifact])
+    (:primary-key :torifune-carbon-vehicle/entityId)
+    (:required [:torifune-carbon-vehicle/entityId :torifune-carbon-vehicle/vehicleModel :torifune-carbon-vehicle/batteryCapacityKwh :torifune-carbon-vehicle/registrationDate :torifune-carbon-vehicle/isActive])
+    (:invariant "netCarbonGrams >= 0 OR offsetCredits > 0")
+    (:meaning "Enforces that net carbon grams cannot be negative without a corresponding offset credit adjustment."))
+
+  (class :torifune-carbon-vehicle/CarbonBalanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:torifune-carbon-vehicle/DomainGovernedArtifact])
+    (:primary-key :torifune-carbon-vehicle/entityId)
+    (:required [:torifune-carbon-vehicle/entityId :torifune-carbon-vehicle/balancePeriodStart :torifune-carbon-vehicle/balancePeriodEnd :torifune-carbon-vehicle/netCarbonGrams :torifune-carbon-vehicle/offsetCredits :torifune-carbon-vehicle/isVerified])
+    (:invariant "isApproved == true IMPLIES plannedDisposalDate <= now()")
+    (:meaning "Ensures a disposal plan cannot be approved before its planned disposal date has passed."))
+
+  (class :torifune-carbon-vehicle/DisposalPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:torifune-carbon-vehicle/DomainGovernedArtifact])
+    (:primary-key :torifune-carbon-vehicle/entityId)
+    (:required [:torifune-carbon-vehicle/entityId :torifune-carbon-vehicle/plannedDisposalDate :torifune-carbon-vehicle/recoveryRatePercent :torifune-carbon-vehicle/disposalMethod :torifune-carbon-vehicle/isApproved])
+    (:invariant "isRetraction == true IMPLIES EXISTS assertion datom with same datomAttribute and datomValue")
+    (:meaning "Guarantees that a retraction datom must reference an existing assertion datom for the same attribute and value."))
+
+  (class :torifune-carbon-vehicle/SocialPost
+    (:extends [:kotoba/Resource])
+    (:implements [:torifune-carbon-vehicle/DomainGovernedArtifact])
+    (:primary-key :torifune-carbon-vehicle/entityId)
+    (:required [:torifune-carbon-vehicle/entityId :torifune-carbon-vehicle/postContent :torifune-carbon-vehicle/publishedAt :torifune-carbon-vehicle/engagementCount :torifune-carbon-vehicle/isPublished])
+    (:invariant "isActive == false IMPLIES NO CarbonBalanceRecord linked to this vehicle")
+    (:meaning "Prevents carbon balance computation for vehicles that are not in active service."))
+
+  (class :torifune-carbon-vehicle/DatomEmission
+    (:extends [:kotoba/Resource])
+    (:implements [:torifune-carbon-vehicle/DomainGovernedArtifact])
+    (:primary-key :torifune-carbon-vehicle/entityId)
+    (:required [:torifune-carbon-vehicle/entityId :torifune-carbon-vehicle/emittedAt :torifune-carbon-vehicle/datomAttribute :torifune-carbon-vehicle/datomValue :torifune-carbon-vehicle/isRetraction])
+    (:invariant "isPublished == true IMPLIES postContent != ''")
+    (:meaning "Ensures a social post cannot be published without content."))
+
+  (class :torifune-carbon-vehicle/AscentSimulation
+    (:extends [:kotoba/Resource])
+    (:implements [:torifune-carbon-vehicle/DomainGovernedArtifact])
+    (:primary-key :torifune-carbon-vehicle/entityId)
+    (:required [:torifune-carbon-vehicle/entityId :torifune-carbon-vehicle/simulatedDistanceKm :torifune-carbon-vehicle/energyConsumedKwh :torifune-carbon-vehicle/completedAt :torifune-carbon-vehicle/isSuccessful])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A simulation run modeling vehicle performance and energy consumption under varying conditions."))
+
+  (relation :torifune-carbon-vehicle/vehicleCarbonBalance
+    (:from :torifune-carbon-vehicle/AmaVehicle)
+    (:to :torifune-carbon-vehicle/CarbonBalanceRecord)
+    (:foreign-key :torifune-carbon-vehicle/entityId))
+
+  (relation :torifune-carbon-vehicle/vehicleDisposalPlan
+    (:from :torifune-carbon-vehicle/AmaVehicle)
+    (:to :torifune-carbon-vehicle/DisposalPlan)
+    (:foreign-key :torifune-carbon-vehicle/entityId))
+
+  (relation :torifune-carbon-vehicle/carbonBalanceSocialPost
+    (:from :torifune-carbon-vehicle/CarbonBalanceRecord)
+    (:to :torifune-carbon-vehicle/SocialPost)
+    (:foreign-key :torifune-carbon-vehicle/entityId))
+
+  (relation :torifune-carbon-vehicle/datomEmissionVehicle
+    (:from :torifune-carbon-vehicle/DatomEmission)
+    (:to :torifune-carbon-vehicle/AmaVehicle)
+    (:foreign-key :torifune-carbon-vehicle/entityId))
+
+  (relation :torifune-carbon-vehicle/ascentSimulationVehicle
+    (:from :torifune-carbon-vehicle/AscentSimulation)
+    (:to :torifune-carbon-vehicle/AmaVehicle)
+    (:foreign-key :torifune-carbon-vehicle/entityId))
+
+  (action :torifune-carbon-vehicle/register-ama-vehicle
+    (:target :torifune-carbon-vehicle/AmaVehicle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new electric vehicle into the Torifune fleet with initial battery capacity and activation status."))
+
+  (action :torifune-carbon-vehicle/compute-carbon-balance
+    (:target :torifune-carbon-vehicle/CarbonBalanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Calculates the net carbon balance for a vehicle over a specified period and marks it as pending verification."))
+
+  (action :torifune-carbon-vehicle/approve-disposal-plan
+    (:target :torifune-carbon-vehicle/DisposalPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a pending disposal plan, setting the approval flag and scheduling the disposal date."))
+
+  (action :torifune-carbon-vehicle/publish-social-post
+    (:target :torifune-carbon-vehicle/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a draft social post, setting the published flag and recording the publication timestamp."))
+
+  (action :torifune-carbon-vehicle/run-ascent-simulation
+    (:target :torifune-carbon-vehicle/AscentSimulation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates and executes an ascent simulation for a vehicle, recording energy consumption and distance metrics."))
+
+)
