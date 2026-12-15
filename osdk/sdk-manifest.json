@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-torifune-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTorifune",
+  "ontologySha256": "f5244c896f5cbb5bdfb112b2630ed9514c1acbe8b92ffe6b8f4f1364e58c9ae0",
+  "ontologyMetadataSha256": "705ff23f8a67f2473a98bd5beb115f74bd2a21f78691f3b11e461c77f20b2aa2",
+  "sdkTreeSha256": "82d96842ca30125a27a395d185b9682d7c94d789a7b47ea7b4b9df401023b219",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "eb92339ac366e2578255135efc717de4982b4e490de41072b14ab67b8afab522"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "44ee81802fb2a4e08388d51caa859fb036ddb48929c872aa711c76199085de5d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "eb8e747aa0c02beae7f1c1302db05975211e3203dba85de53286c505c0525b03"
+    },
+    {
+      "path": "sdk/ontology/actions/approveDisposalPlan.ts",
+      "sha256": "0f0b9fc21d06b01f14f73e150469e16c2e41d047c7704a83dd7dc3364dd21cdc"
+    },
+    {
+      "path": "sdk/ontology/actions/computeCarbonBalance.ts",
+      "sha256": "c06c9190c5f22c02432c64e5086f1bc693f30417dad7ffb18bdc0e55b4078459"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSocialPost.ts",
+      "sha256": "46fb4bf8648e6e0db8340acffe49d00c292825a6a4e388973c5de14b95aede9a"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAmaVehicle.ts",
+      "sha256": "a00825b4edff24a7ba3e6b5bbe77dc1b509d8df018c0f3d15c2f128a20c90628"
+    },
+    {
+      "path": "sdk/ontology/actions/runAscentSimulation.ts",
+      "sha256": "1fa1da4a655b422627f93d1f47c5b15201fdf44d481bbb4898be710cddaf11af"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2d575ee3d2b595ca87f47774b7f75d07979af21bacb1fcfcdfb4adbc7c3fb526"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c00b9342a7136c0941735d878c7e8fea93b250e8dfebd7f49dce46cf21907365"
+    },
+    {
+      "path": "sdk/ontology/objects/AmaVehicle.ts",
+      "sha256": "20573c8f75aca4b9f87362515c34d83e8466dde94570e1236246d125896d4f8a"
+    },
+    {
+      "path": "sdk/ontology/objects/AscentSimulation.ts",
+      "sha256": "9c39f4cb6a8dbdc887cf2ff42024b0d439a458b5c59543b4a56edfaf8a0edf9f"
+    },
+    {
+      "path": "sdk/ontology/objects/CarbonBalanceRecord.ts",
+      "sha256": "71965d47c5b807488496d5f62cd121c46e0033d3fdbb6a43f7b17e41aec66d3b"
+    },
+    {
+      "path": "sdk/ontology/objects/DatomEmission.ts",
+      "sha256": "a11b797c2b1aff60cf9a3b8e802d71d05f930d049cba981881a03a55462a9810"
+    },
+    {
+      "path": "sdk/ontology/objects/DisposalPlan.ts",
+      "sha256": "67c91a26a9e27af3bd1ea7515caf5326841e0c7187c9d5def66ff5a4f86ed0d9"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPost.ts",
+      "sha256": "37afb891c254d0984b0a8ea4c04d2088286a96b5172a39178d87ae06964f0e59"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
