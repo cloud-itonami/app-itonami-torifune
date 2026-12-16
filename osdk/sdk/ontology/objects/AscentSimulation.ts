@@ -17,29 +17,44 @@ import type {
 
 export namespace AscentSimulation {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'altitudeCeilingM'
+    | 'canonicalTargetId'
+    | 'completed'
     | 'createdAt'
     | 'egressPermitted'
-    | 'energyConsumedKwh'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSuccessful'
-    | 'simulatedDistanceKm'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'simulatedEmissionsKg'
+    | 'simulationTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly vehicle: AmaVehicle.ObjectSet;
+    readonly parentVehicle: $SingleLinkAccessor<AmaVehicle>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'AltitudeCeilingM'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly altitudeCeilingM: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Completed'
+     */
+    readonly completed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -52,12 +67,6 @@ export namespace AscentSimulation {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EnergyConsumedKwh'
-     */
-    readonly energyConsumedKwh: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,27 @@ export namespace AscentSimulation {
     /**
      *   property status: active
      *
-     *   display name: 'IsSuccessful'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSuccessful: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SimulatedDistanceKm'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly simulatedDistanceKm: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SimulatedEmissionsKg'
+     */
+    readonly simulatedEmissionsKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SimulationTimestamp'
+     */
+    readonly simulationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface AscentSimulation extends $ObjectTypeDefinition {
     strictProps: AscentSimulation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AscentSimulation';
-    description: 'A simulation run modeling vehicle performance and energy consumption under varying conditions.';
+    description: 'A simulated ascent run for an AmaVehicle, modeling emissions and performance under varying conditions.';
     displayName: 'Ascent Simulation';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface AscentSimulation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      vehicle: $ObjectMetadata.Link<AmaVehicle, true>;
+      parentVehicle: $ObjectMetadata.Link<AmaVehicle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,21 @@ export interface AscentSimulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'AltitudeCeilingM'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      altitudeCeilingM: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Completed'
+       */
+      completed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,12 +202,6 @@ export interface AscentSimulation extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EnergyConsumedKwh'
-       */
-      energyConsumedKwh: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +223,27 @@ export interface AscentSimulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSuccessful'
+       *   display name: 'OntologyVerificationState'
        */
-      isSuccessful: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SimulatedDistanceKm'
+       *   display name: 'RepositoryAnchorId'
        */
-      simulatedDistanceKm: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SimulatedEmissionsKg'
+       */
+      simulatedEmissionsKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SimulationTimestamp'
+       */
+      simulationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

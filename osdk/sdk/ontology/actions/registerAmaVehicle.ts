@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerAmaVehicle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batteryCapacityKwh: {
-      displayName: 'BatteryCapacityKwh';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,17 +47,35 @@ export namespace registerAmaVehicle {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    operationalStatus: {
+      displayName: 'OperationalStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     registrationDate: {
       displayName: 'RegistrationDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalEmissionsKg: {
+      displayName: 'TotalEmissionsKg';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -71,8 +89,8 @@ export namespace registerAmaVehicle {
       nullable: false;
       type: 'string';
     };
-    vehicleModel: {
-      displayName: 'VehicleModel';
+    vehicleTag: {
+      displayName: 'VehicleTag';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,10 +98,10 @@ export namespace registerAmaVehicle {
   };
 
   /**
-   * Registers a new electric vehicle into the Torifune fleet with initial battery capacity and activation status.
+   * Registers a new vehicle in the Itonami Torifune fleet with initial operational status and egress posture.
    */
   export interface Params {
-    readonly batteryCapacityKwh: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,21 +113,27 @@ export namespace registerAmaVehicle {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly operationalStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly registrationDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalEmissionsKg?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly vehicleModel: ActionParam.PrimitiveType<'string'>;
+    readonly vehicleTag: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new electric vehicle into the Torifune fleet with initial battery capacity and activation status.
+     * Registers a new vehicle in the Itonami Torifune fleet with initial operational status and egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerAmaVehicle.Params,
@@ -124,29 +148,32 @@ export namespace registerAmaVehicle {
 }
 
 /**
- * Registers a new electric vehicle into the Torifune fleet with initial battery capacity and activation status.
+ * Registers a new vehicle in the Itonami Torifune fleet with initial operational status and egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} batteryCapacityKwh
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} operationalStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} registrationDate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [totalEmissionsKg]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} vehicleModel
+ * @param {ActionParam.PrimitiveType<"string">} vehicleTag
  */
 export interface registerAmaVehicle extends ActionDefinition<registerAmaVehicle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerAmaVehicle';
-    description: 'Registers a new electric vehicle into the Torifune fleet with initial battery capacity and activation status.';
-    displayName: 'Register AMA Vehicle';
+    description: 'Registers a new vehicle in the Itonami Torifune fleet with initial operational status and egress posture.';
+    displayName: 'Register Ama Vehicle';
     modifiedEntities: {
       AmaVehicle: {
         created: true;

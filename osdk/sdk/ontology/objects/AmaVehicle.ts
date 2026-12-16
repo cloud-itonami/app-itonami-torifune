@@ -1,10 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { DatomEmission } from './DatomEmission.js';
 import type { CarbonBalanceRecord } from './CarbonBalanceRecord.js';
 import type { DisposalPlan } from './DisposalPlan.js';
-import type { DatomEmission } from './DatomEmission.js';
 import type { AscentSimulation } from './AscentSimulation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,32 +22,37 @@ import type {
 
 export namespace AmaVehicle {
   export type PropertyKeys =
-    | 'batteryCapacityKwh'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'operationalStatus'
     | 'registrationDate'
+    | 'repositoryAnchorId'
+    | 'totalEmissionsKg'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vehicleModel';
+    | 'vehicleTag';
 
   export interface Links {
-    readonly ascentSimulations: $SingleLinkAccessor<AscentSimulation>;
-    readonly carbonBalanceRecords: CarbonBalanceRecord.ObjectSet;
-    readonly datomEmissions: $SingleLinkAccessor<DatomEmission>;
+    readonly ascentSimulations: AscentSimulation.ObjectSet;
+    readonly balanceRecords: CarbonBalanceRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly disposalPlans: DisposalPlan.ObjectSet;
+    readonly emissionRecords: DatomEmission.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatteryCapacityKwh'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batteryCapacityKwh: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +86,33 @@ export namespace AmaVehicle {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperationalStatus'
+     */
+    readonly operationalStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegistrationDate'
      */
     readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalEmissionsKg'
+     */
+    readonly totalEmissionsKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -103,9 +128,9 @@ export namespace AmaVehicle {
     /**
      *   property status: active
      *
-     *   display name: 'VehicleModel'
+     *   display name: 'VehicleTag'
      */
-    readonly vehicleModel: $PropType['string'] | undefined;
+    readonly vehicleTag: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -136,8 +161,8 @@ export interface AmaVehicle extends $ObjectTypeDefinition {
     strictProps: AmaVehicle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AmaVehicle';
-    description: 'An electric vehicle registered in the Torifune fleet, tracked for carbon balance and operational status.';
-    displayName: 'AMA Vehicle';
+    description: 'A registered vehicle in the Itonami Torifune fleet, tracked for emissions and operational status.';
+    displayName: 'Ama Vehicle';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -145,16 +170,18 @@ export interface AmaVehicle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ascentSimulations: $ObjectMetadata.Link<AscentSimulation, false>;
-      carbonBalanceRecords: $ObjectMetadata.Link<CarbonBalanceRecord, true>;
-      datomEmissions: $ObjectMetadata.Link<DatomEmission, false>;
+      ascentSimulations: $ObjectMetadata.Link<AscentSimulation, true>;
+      balanceRecords: $ObjectMetadata.Link<CarbonBalanceRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       disposalPlans: $ObjectMetadata.Link<DisposalPlan, true>;
+      emissionRecords: $ObjectMetadata.Link<DatomEmission, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,9 +190,9 @@ export interface AmaVehicle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BatteryCapacityKwh'
+       *   display name: 'CanonicalTargetId'
        */
-      batteryCapacityKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +226,33 @@ export interface AmaVehicle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperationalStatus'
+       */
+      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegistrationDate'
        */
       registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalEmissionsKg'
+       */
+      totalEmissionsKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,9 +268,9 @@ export interface AmaVehicle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VehicleModel'
+       *   display name: 'VehicleTag'
        */
-      vehicleModel: $PropertyDef<'string', 'nullable', 'single'>;
+      vehicleTag: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.AmaVehicle';
     status: 'ACTIVE';

@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeCarbonBalance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    balancePeriodEnd: {
-      displayName: 'BalancePeriodEnd';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    balancePeriodStart: {
-      displayName: 'BalancePeriodStart';
+    computationTimestamp: {
+      displayName: 'ComputationTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -53,14 +53,8 @@ export namespace computeCarbonBalance {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    netCarbonGrams: {
-      displayName: 'NetCarbonGrams';
+    netBalanceKg: {
+      displayName: 'NetBalanceKg';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -68,8 +62,20 @@ export namespace computeCarbonBalance {
     offsetCredits: {
       displayName: 'OffsetCredits';
       multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +92,12 @@ export namespace computeCarbonBalance {
   };
 
   /**
-   * Calculates the net carbon balance for a vehicle over a specified period and marks it as pending verification.
+   * Aggregates DatomEmission records for a vehicle to produce a net carbon balance computation.
    */
   export interface Params {
-    readonly balancePeriodEnd: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly balancePeriodStart: ActionParam.PrimitiveType<'timestamp'>;
+    readonly computationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +109,13 @@ export namespace computeCarbonBalance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly netBalanceKg: ActionParam.PrimitiveType<'double'>;
 
-    readonly netCarbonGrams: ActionParam.PrimitiveType<'double'>;
+    readonly offsetCredits: ActionParam.PrimitiveType<'double'>;
 
-    readonly offsetCredits?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace computeCarbonBalance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Calculates the net carbon balance for a vehicle over a specified period and marks it as pending verification.
+     * Aggregates DatomEmission records for a vehicle to produce a net carbon balance computation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeCarbonBalance.Params,
@@ -132,29 +140,30 @@ export namespace computeCarbonBalance {
 }
 
 /**
- * Calculates the net carbon balance for a vehicle over a specified period and marks it as pending verification.
+ * Aggregates DatomEmission records for a vehicle to produce a net carbon balance computation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} balancePeriodEnd
- * @param {ActionParam.PrimitiveType<"timestamp">} balancePeriodStart
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} computationTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"double">} netCarbonGrams
- * @param {ActionParam.PrimitiveType<"integer">} [offsetCredits]
+ * @param {ActionParam.PrimitiveType<"double">} netBalanceKg
+ * @param {ActionParam.PrimitiveType<"double">} offsetCredits
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeCarbonBalance extends ActionDefinition<computeCarbonBalance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeCarbonBalance';
-    description: 'Calculates the net carbon balance for a vehicle over a specified period and marks it as pending verification.';
+    description: 'Aggregates DatomEmission records for a vehicle to produce a net carbon balance computation.';
     displayName: 'Compute Carbon Balance';
     modifiedEntities: {
       CarbonBalanceRecord: {

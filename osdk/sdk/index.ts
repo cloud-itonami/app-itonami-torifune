@@ -16,6 +16,8 @@ export {
   CarbonBalanceRecord,
   DatomEmission,
   DisposalPlan,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SocialPost,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

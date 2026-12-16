@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveDisposalPlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approved: {
+      displayName: 'Approved';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,23 +59,23 @@ export namespace approveDisposalPlan {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    plannedDisposalDate: {
-      displayName: 'PlannedDisposalDate';
+    plannedDate: {
+      displayName: 'PlannedDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    recoveryRatePercent: {
-      displayName: 'RecoveryRatePercent';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +92,13 @@ export namespace approveDisposalPlan {
   };
 
   /**
-   * Approves a pending disposal plan, setting the approval flag and scheduling the disposal date.
+   * Marks a disposal plan as approved, transitioning it from pending to executable state.
    */
   export interface Params {
+    readonly approved: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly disposalMethod: ActionParam.PrimitiveType<'string'>;
@@ -95,11 +111,11 @@ export namespace approveDisposalPlan {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly plannedDisposalDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly plannedDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly recoveryRatePercent: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace approveDisposalPlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approves a pending disposal plan, setting the approval flag and scheduling the disposal date.
+     * Marks a disposal plan as approved, transitioning it from pending to executable state.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveDisposalPlan.Params,
@@ -124,28 +140,30 @@ export namespace approveDisposalPlan {
 }
 
 /**
- * Approves a pending disposal plan, setting the approval flag and scheduling the disposal date.
+ * Marks a disposal plan as approved, transitioning it from pending to executable state.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} approved
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} disposalMethod
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"timestamp">} plannedDisposalDate
- * @param {ActionParam.PrimitiveType<"double">} recoveryRatePercent
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} plannedDate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveDisposalPlan extends ActionDefinition<approveDisposalPlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveDisposalPlan';
-    description: 'Approves a pending disposal plan, setting the approval flag and scheduling the disposal date.';
+    description: 'Marks a disposal plan as approved, transitioning it from pending to executable state.';
     displayName: 'Approve Disposal Plan';
     modifiedEntities: {
       DisposalPlan: {

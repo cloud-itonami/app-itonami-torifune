@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,73 +34,142 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-torifune under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objAmaVehicle = defineObject({
   apiName: "AmaVehicle",
-  displayName: "AMA Vehicle",
-  pluralDisplayName: "AMA Vehicles",
-  description: "An electric vehicle registered in the Torifune fleet, tracked for carbon balance and operational status.",
+  displayName: "Ama Vehicle",
+  pluralDisplayName: "Ama Vehicles",
+  description: "A registered vehicle in the Itonami Torifune fleet, tracked for emissions and operational status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    vehicleModel: str(),
-    batteryCapacityKwh: dbl(),
+    vehicleTag: str(),
     registrationDate: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    operationalStatus: str(),
+    totalEmissionsKg: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDatomEmission = defineObject({
+  apiName: "DatomEmission",
+  displayName: "Datom Emission Record",
+  pluralDisplayName: "Datom Emission Records",
+  description: "A single emission event recorded against an AmaVehicle, capturing carbon output at a point in time.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    emissionTimestamp: ts(),
+    emissionAmountKg: dbl(),
+    sourceType: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,21 +179,22 @@ export const objCarbonBalanceRecord = defineObject({
   apiName: "CarbonBalanceRecord",
   displayName: "Carbon Balance Record",
   pluralDisplayName: "Carbon Balance Records",
-  description: "A computed carbon balance entry for a vehicle over a given period, used for emissions tracking and offset verification.",
+  description: "Aggregated carbon balance computation for a vehicle or fleet segment, used for regulatory reporting.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    balancePeriodStart: ts(),
-    balancePeriodEnd: ts(),
-    netCarbonGrams: dbl(),
-    offsetCredits: int(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    computationTimestamp: ts(),
+    netBalanceKg: dbl(),
+    offsetCredits: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,66 +204,22 @@ export const objDisposalPlan = defineObject({
   apiName: "DisposalPlan",
   displayName: "Disposal Plan",
   pluralDisplayName: "Disposal Plans",
-  description: "A plan for end-of-life disposal or recycling of a vehicle, including component recovery targets.",
+  description: "A plan for decommissioning or repurposing an AmaVehicle, requiring approval before execution.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    plannedDisposalDate: ts(),
-    recoveryRatePercent: dbl(),
+    plannedDate: ts(),
+    approved: bool(),
     disposalMethod: str(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSocialPost = defineObject({
-  apiName: "SocialPost",
-  displayName: "Social Post",
-  pluralDisplayName: "Social Posts",
-  description: "A social media post related to fleet operations, carbon milestones, or vehicle lifecycle events.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    postContent: str(),
-    publishedAt: ts(),
-    engagementCount: int(),
-    isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDatomEmission = defineObject({
-  apiName: "DatomEmission",
-  displayName: "Datom Emission",
-  pluralDisplayName: "Datom Emissions",
-  description: "A datom-level emission event in the Kotoba S-form data pipeline, representing a single fact assertion or retraction.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    emittedAt: ts(),
-    datomAttribute: str(),
-    datomValue: str(),
-    isRetraction: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,23 +229,74 @@ export const objAscentSimulation = defineObject({
   apiName: "AscentSimulation",
   displayName: "Ascent Simulation",
   pluralDisplayName: "Ascent Simulations",
-  description: "A simulation run modeling vehicle performance and energy consumption under varying conditions.",
+  description: "A simulated ascent run for an AmaVehicle, modeling emissions and performance under varying conditions.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    simulatedDistanceKm: dbl(),
-    energyConsumedKwh: dbl(),
-    completedAt: ts(),
-    isSuccessful: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    simulationTimestamp: ts(),
+    simulatedEmissionsKg: dbl(),
+    altitudeCeilingM: int(),
+    completed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
+});
+
+export const objSocialPost = defineObject({
+  apiName: "SocialPost",
+  displayName: "Social Post",
+  pluralDisplayName: "Social Posts",
+  description: "A published social media post related to fleet carbon performance or regulatory milestones.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    publishTimestamp: ts(),
+    postContent: str(),
+    published: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkVehicleEmissions = defineLink({
+  apiName: "vehicleEmissions",
+  one: {
+    object: objAmaVehicle,
+    metadata: {
+      apiName: "emissionRecords",
+      displayName: "emissionRecords",
+      pluralDisplayName: "emissionRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDatomEmission,
+    metadata: {
+      apiName: "parentVehicle",
+      displayName: "parentVehicle",
+      pluralDisplayName: "parentVehicle",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkVehicleCarbonBalance = defineLink({
@@ -224,18 +304,18 @@ export const linkVehicleCarbonBalance = defineLink({
   one: {
     object: objAmaVehicle,
     metadata: {
-      apiName: "carbonBalanceRecords",
-      displayName: "carbonBalanceRecords",
-      pluralDisplayName: "carbonBalanceRecords",
+      apiName: "balanceRecords",
+      displayName: "balanceRecords",
+      pluralDisplayName: "balanceRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCarbonBalanceRecord,
     metadata: {
-      apiName: "vehicle",
-      displayName: "vehicle",
-      pluralDisplayName: "vehicle",
+      apiName: "parentVehicle",
+      displayName: "parentVehicle",
+      pluralDisplayName: "parentVehicle",
       visibility: "NORMAL",
     },
   },
@@ -256,9 +336,32 @@ export const linkVehicleDisposalPlan = defineLink({
   toMany: {
     object: objDisposalPlan,
     metadata: {
-      apiName: "vehicle",
-      displayName: "vehicle",
-      pluralDisplayName: "vehicle",
+      apiName: "parentVehicle",
+      displayName: "parentVehicle",
+      pluralDisplayName: "parentVehicle",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkVehicleAscentSimulation = defineLink({
+  apiName: "vehicleAscentSimulation",
+  one: {
+    object: objAmaVehicle,
+    metadata: {
+      apiName: "ascentSimulations",
+      displayName: "ascentSimulations",
+      pluralDisplayName: "ascentSimulations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAscentSimulation,
+    metadata: {
+      apiName: "parentVehicle",
+      displayName: "parentVehicle",
+      pluralDisplayName: "parentVehicle",
       visibility: "NORMAL",
     },
   },
@@ -279,72 +382,72 @@ export const linkCarbonBalanceSocialPost = defineLink({
   toMany: {
     object: objSocialPost,
     metadata: {
-      apiName: "carbonBalanceRecord",
-      displayName: "carbonBalanceRecord",
-      pluralDisplayName: "carbonBalanceRecord",
+      apiName: "parentBalanceRecord",
+      displayName: "parentBalanceRecord",
+      pluralDisplayName: "parentBalanceRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDatomEmissionVehicle = defineLink({
-  apiName: "datomEmissionVehicle",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiTorifuneCarbonToRepositoryAnchor",
   one: {
-    object: objDatomEmission,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "vehicle",
-      displayName: "vehicle",
-      pluralDisplayName: "vehicle",
+      apiName: "itonamiTorifuneCarbonGovernedRecords",
+      displayName: "itonamiTorifuneCarbonGovernedRecords",
+      pluralDisplayName: "itonamiTorifuneCarbonGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAmaVehicle,
     metadata: {
-      apiName: "datomEmissions",
-      displayName: "datomEmissions",
-      pluralDisplayName: "datomEmissions",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkAscentSimulationVehicle = defineLink({
-  apiName: "ascentSimulationVehicle",
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiTorifuneCarbonToCanonicalParent",
   one: {
-    object: objAscentSimulation,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "vehicle",
-      displayName: "vehicle",
-      pluralDisplayName: "vehicle",
+      apiName: "itonamiTorifuneCarbonDomainItems",
+      displayName: "itonamiTorifuneCarbonDomainItems",
+      pluralDisplayName: "itonamiTorifuneCarbonDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAmaVehicle,
     metadata: {
-      apiName: "ascentSimulations",
-      displayName: "ascentSimulations",
-      pluralDisplayName: "ascentSimulations",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterAmaVehicle = defineCreateObjectAction({
   objectType: objAmaVehicle,
   apiName: "register-ama-vehicle",
-  displayName: "Register AMA Vehicle",
-  description: "Registers a new electric vehicle into the Torifune fleet with initial battery capacity and activation status.",
+  displayName: "Register Ama Vehicle",
+  description: "Registers a new vehicle in the Itonami Torifune fleet with initial operational status and egress posture.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    vehicleModel: reqStr(),
-    batteryCapacityKwh: reqDbl(),
+    vehicleTag: reqStr(),
     registrationDate: reqTs(),
+    operationalStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -357,13 +460,13 @@ export const actionComputeCarbonBalance = defineCreateObjectAction({
   objectType: objCarbonBalanceRecord,
   apiName: "compute-carbon-balance",
   displayName: "Compute Carbon Balance",
-  description: "Calculates the net carbon balance for a vehicle over a specified period and marks it as pending verification.",
+  description: "Aggregates DatomEmission records for a vehicle to produce a net carbon balance computation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    balancePeriodStart: reqTs(),
-    balancePeriodEnd: reqTs(),
-    netCarbonGrams: reqDbl(),
+    computationTimestamp: reqTs(),
+    netBalanceKg: reqDbl(),
+    offsetCredits: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -376,32 +479,13 @@ export const actionApproveDisposalPlan = defineCreateObjectAction({
   objectType: objDisposalPlan,
   apiName: "approve-disposal-plan",
   displayName: "Approve Disposal Plan",
-  description: "Approves a pending disposal plan, setting the approval flag and scheduling the disposal date.",
+  description: "Marks a disposal plan as approved, transitioning it from pending to executable state.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    plannedDisposalDate: reqTs(),
-    recoveryRatePercent: reqDbl(),
+    plannedDate: reqTs(),
+    approved: reqBool(),
     disposalMethod: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishSocialPost = defineCreateObjectAction({
-  objectType: objSocialPost,
-  apiName: "publish-social-post",
-  displayName: "Publish Social Post",
-  description: "Publishes a draft social post, setting the published flag and recording the publication timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    postContent: reqStr(),
-    publishedAt: reqTs(),
-    engagementCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -414,13 +498,32 @@ export const actionRunAscentSimulation = defineCreateObjectAction({
   objectType: objAscentSimulation,
   apiName: "run-ascent-simulation",
   displayName: "Run Ascent Simulation",
-  description: "Initiates and executes an ascent simulation for a vehicle, recording energy consumption and distance metrics.",
+  description: "Initiates and executes an ascent simulation for a vehicle, modeling emissions under test conditions.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    simulatedDistanceKm: reqDbl(),
-    energyConsumedKwh: reqDbl(),
-    completedAt: reqTs(),
+    simulationTimestamp: reqTs(),
+    simulatedEmissionsKg: reqDbl(),
+    altitudeCeilingM: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishSocialPost = defineCreateObjectAction({
+  objectType: objSocialPost,
+  apiName: "publish-social-post",
+  displayName: "Publish Social Post",
+  description: "Publishes a social media post about carbon performance, gated by egressPermitted flag.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    publishTimestamp: reqTs(),
+    postContent: reqStr(),
+    published: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

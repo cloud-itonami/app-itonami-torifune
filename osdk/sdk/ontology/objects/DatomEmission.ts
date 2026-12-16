@@ -17,23 +17,31 @@ import type {
 
 export namespace DatomEmission {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datomAttribute'
-    | 'datomValue'
     | 'egressPermitted'
-    | 'emittedAt'
+    | 'emissionAmountKg'
+    | 'emissionTimestamp'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRetraction'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly vehicle: AmaVehicle.ObjectSet;
+    readonly parentVehicle: $SingleLinkAccessor<AmaVehicle>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,27 +51,21 @@ export namespace DatomEmission {
     /**
      *   property status: active
      *
-     *   display name: 'DatomAttribute'
-     */
-    readonly datomAttribute: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomValue'
-     */
-    readonly datomValue: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EmittedAt'
+     *   display name: 'EmissionAmountKg'
      */
-    readonly emittedAt: $PropType['timestamp'] | undefined;
+    readonly emissionAmountKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EmissionTimestamp'
+     */
+    readonly emissionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +87,21 @@ export namespace DatomEmission {
     /**
      *   property status: active
      *
-     *   display name: 'IsRetraction'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRetraction: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceType'
+     */
+    readonly sourceType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +144,8 @@ export interface DatomEmission extends $ObjectTypeDefinition {
     strictProps: DatomEmission.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DatomEmission';
-    description: 'A datom-level emission event in the Kotoba S-form data pipeline, representing a single fact assertion or retraction.';
-    displayName: 'Datom Emission';
+    description: 'A single emission event recorded against an AmaVehicle, capturing carbon output at a point in time.';
+    displayName: 'Datom Emission Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +153,24 @@ export interface DatomEmission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      vehicle: $ObjectMetadata.Link<AmaVehicle, true>;
+      parentVehicle: $ObjectMetadata.Link<AmaVehicle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,27 +180,21 @@ export interface DatomEmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DatomAttribute'
-       */
-      datomAttribute: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomValue'
-       */
-      datomValue: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EmittedAt'
+       *   display name: 'EmissionAmountKg'
        */
-      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      emissionAmountKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EmissionTimestamp'
+       */
+      emissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +216,21 @@ export interface DatomEmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRetraction'
+       *   display name: 'OntologyVerificationState'
        */
-      isRetraction: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceType'
+       */
+      sourceType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
