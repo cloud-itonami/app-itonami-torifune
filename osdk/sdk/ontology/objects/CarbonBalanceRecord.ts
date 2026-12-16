@@ -18,37 +18,38 @@ import type {
 
 export namespace CarbonBalanceRecord {
   export type PropertyKeys =
-    | 'balancePeriodEnd'
-    | 'balancePeriodStart'
+    | 'canonicalTargetId'
+    | 'computationTimestamp'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'netCarbonGrams'
+    | 'netBalanceKg'
     | 'offsetCredits'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly parentVehicle: $SingleLinkAccessor<AmaVehicle>;
     readonly socialPosts: SocialPost.ObjectSet;
-    readonly vehicle: $SingleLinkAccessor<AmaVehicle>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BalancePeriodEnd'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly balancePeriodEnd: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BalancePeriodStart'
+     *   display name: 'ComputationTimestamp'
      */
-    readonly balancePeriodStart: $PropType['timestamp'] | undefined;
+    readonly computationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +83,27 @@ export namespace CarbonBalanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'NetBalanceKg'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'NetCarbonGrams'
-     */
-    readonly netCarbonGrams: $PropType['double'] | undefined;
+    readonly netBalanceKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OffsetCredits'
      */
-    readonly offsetCredits: $PropType['integer'] | undefined;
+    readonly offsetCredits: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +146,7 @@ export interface CarbonBalanceRecord extends $ObjectTypeDefinition {
     strictProps: CarbonBalanceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CarbonBalanceRecord';
-    description: 'A computed carbon balance entry for a vehicle over a given period, used for emissions tracking and offset verification.';
+    description: 'Aggregated carbon balance computation for a vehicle or fleet segment, used for regulatory reporting.';
     displayName: 'Carbon Balance Record';
     icon: {
       type: 'blueprint';
@@ -148,14 +155,14 @@ export interface CarbonBalanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      parentVehicle: $ObjectMetadata.Link<AmaVehicle, false>;
       socialPosts: $ObjectMetadata.Link<SocialPost, true>;
-      vehicle: $ObjectMetadata.Link<AmaVehicle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +171,15 @@ export interface CarbonBalanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BalancePeriodEnd'
+       *   display name: 'CanonicalTargetId'
        */
-      balancePeriodEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BalancePeriodStart'
+       *   display name: 'ComputationTimestamp'
        */
-      balancePeriodStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      computationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +213,27 @@ export interface CarbonBalanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'NetBalanceKg'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'NetCarbonGrams'
-       */
-      netCarbonGrams: $PropertyDef<'double', 'nullable', 'single'>;
+      netBalanceKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OffsetCredits'
        */
-      offsetCredits: $PropertyDef<'integer', 'nullable', 'single'>;
+      offsetCredits: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,23 +17,31 @@ import type {
 
 export namespace SocialPost {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'engagementCount'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'postContent'
-    | 'publishedAt'
+    | 'published'
+    | 'publishTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly carbonBalanceRecord: $SingleLinkAccessor<CarbonBalanceRecord>;
+    readonly parentBalanceRecord: $SingleLinkAccessor<CarbonBalanceRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,12 +54,6 @@ export namespace SocialPost {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EngagementCount'
-     */
-    readonly engagementCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +75,9 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +87,21 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'Published'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly published: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishTimestamp'
+     */
+    readonly publishTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface SocialPost extends $ObjectTypeDefinition {
     strictProps: SocialPost.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialPost';
-    description: 'A social media post related to fleet operations, carbon milestones, or vehicle lifecycle events.';
+    description: 'A published social media post related to fleet carbon performance or regulatory milestones.';
     displayName: 'Social Post';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carbonBalanceRecord: $ObjectMetadata.Link<CarbonBalanceRecord, false>;
+      parentBalanceRecord: $ObjectMetadata.Link<CarbonBalanceRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,12 +183,6 @@ export interface SocialPost extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EngagementCount'
-       */
-      engagementCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +204,9 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +216,21 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'Published'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      published: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishTimestamp'
+       */
+      publishTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runAscentSimulation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedAt: {
-      displayName: 'CompletedAt';
+    altitudeCeilingM: {
+      displayName: 'AltitudeCeilingM';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completed: {
+      displayName: 'Completed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -28,12 +40,6 @@ export namespace runAscentSimulation {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    energyConsumedKwh: {
-      displayName: 'EnergyConsumedKwh';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,17 +59,29 @@ export namespace runAscentSimulation {
       nullable: false;
       type: 'string';
     };
-    isSuccessful: {
-      displayName: 'IsSuccessful';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    simulatedDistanceKm: {
-      displayName: 'SimulatedDistanceKm';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    simulatedEmissionsKg: {
+      displayName: 'SimulatedEmissionsKg';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    simulationTimestamp: {
+      displayName: 'SimulationTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,16 +98,18 @@ export namespace runAscentSimulation {
   };
 
   /**
-   * Initiates and executes an ascent simulation for a vehicle, recording energy consumption and distance metrics.
+   * Initiates and executes an ascent simulation for a vehicle, modeling emissions under test conditions.
    */
   export interface Params {
-    readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly altitudeCeilingM: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completed?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly energyConsumedKwh: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -97,9 +117,13 @@ export namespace runAscentSimulation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSuccessful?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly simulatedDistanceKm: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly simulatedEmissionsKg: ActionParam.PrimitiveType<'double'>;
+
+    readonly simulationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace runAscentSimulation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates and executes an ascent simulation for a vehicle, recording energy consumption and distance metrics.
+     * Initiates and executes an ascent simulation for a vehicle, modeling emissions under test conditions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runAscentSimulation.Params,
@@ -124,28 +148,31 @@ export namespace runAscentSimulation {
 }
 
 /**
- * Initiates and executes an ascent simulation for a vehicle, recording energy consumption and distance metrics.
+ * Initiates and executes an ascent simulation for a vehicle, modeling emissions under test conditions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
+ * @param {ActionParam.PrimitiveType<"integer">} altitudeCeilingM
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [completed]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} energyConsumedKwh
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSuccessful]
- * @param {ActionParam.PrimitiveType<"double">} simulatedDistanceKm
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} simulatedEmissionsKg
+ * @param {ActionParam.PrimitiveType<"timestamp">} simulationTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runAscentSimulation extends ActionDefinition<runAscentSimulation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runAscentSimulation';
-    description: 'Initiates and executes an ascent simulation for a vehicle, recording energy consumption and distance metrics.';
+    description: 'Initiates and executes an ascent simulation for a vehicle, modeling emissions under test conditions.';
     displayName: 'Run Ascent Simulation';
     modifiedEntities: {
       AscentSimulation: {

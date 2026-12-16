@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-torifune
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.itonamitorifunecarbon.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-torifune")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CLAUDE.md")
+    (:md/role :doc)
+    (:md/bytes 5670)
+    (:md/sha256 "f9af1da0c392ccab68ff10eea7441aa9e1a698a12ae2b5759661ac06b84317c4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "RUNBOOK-LIVE.md")
+    (:md/role :doc)
+    (:md/bytes 3168)
+    (:md/sha256 "aed916358d46a0e5e8fd8226e68d1dddec3312666c8bceeda1061666a41963c6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 2100)
+    (:md/sha256 "6ca8461d20524db6d9f4a2a314f3f8456aecd7922065937e0bb3ecd1f8effae3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "wasm/README.md")
+    (:md/role :readme)
+    (:md/bytes 3718)
+    (:md/sha256 "a21c01c7b4e8ce1f7d018430805a76d57341ffbfcf0d1791c78c758dd149e092"))
+
+)

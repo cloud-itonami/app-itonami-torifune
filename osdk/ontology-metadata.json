@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-disposal-plan": {
       "apiName": "approve-disposal-plan",
-      "description": "Approves a pending disposal plan, setting the approval flag and scheduling the disposal date.",
+      "description": "Marks a disposal plan as approved, transitioning it from pending to executable state.",
       "displayName": "Approve Disposal Plan",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "approved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Approved",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,31 +127,31 @@
             }
           }
         },
-        "isApproved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "plannedDisposalDate": {
+        "plannedDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PlannedDisposalDate",
+          "displayName": "PlannedDate",
           "required": true,
           "typeClasses": []
         },
-        "recoveryRatePercent": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RecoveryRatePercent",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +178,7 @@
     },
     "compute-carbon-balance": {
       "apiName": "compute-carbon-balance",
-      "description": "Calculates the net carbon balance for a vehicle over a specified period and marks it as pending verification.",
+      "description": "Aggregates DatomEmission records for a vehicle to produce a net carbon balance computation.",
       "displayName": "Compute Carbon Balance",
       "operations": [
         {
@@ -169,21 +187,21 @@
         }
       ],
       "parameters": {
-        "balancePeriodEnd": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BalancePeriodEnd",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "balancePeriodStart": {
+        "computationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "BalancePeriodStart",
+          "displayName": "ComputationTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -276,30 +294,39 @@
             }
           }
         },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "netCarbonGrams": {
+        "netBalanceKg": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "NetCarbonGrams",
+          "displayName": "NetBalanceKg",
           "required": true,
           "typeClasses": []
         },
         "offsetCredits": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "OffsetCredits",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +354,7 @@
     },
     "publish-social-post": {
       "apiName": "publish-social-post",
-      "description": "Publishes a draft social post, setting the published flag and recording the publication timestamp.",
+      "description": "Publishes a social media post about carbon performance, gated by egressPermitted flag.",
       "displayName": "Publish Social Post",
       "operations": [
         {
@@ -336,6 +363,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -351,15 +387,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "engagementCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EngagementCount",
           "required": true,
           "typeClasses": []
         },
@@ -434,12 +461,12 @@
             }
           }
         },
-        "isPublished": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsPublished",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -452,13 +479,31 @@
           "required": true,
           "typeClasses": []
         },
-        "publishedAt": {
+        "publishTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PublishedAt",
+          "displayName": "PublishTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "published": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Published",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -485,8 +530,8 @@
     },
     "register-ama-vehicle": {
       "apiName": "register-ama-vehicle",
-      "description": "Registers a new electric vehicle into the Torifune fleet with initial battery capacity and activation status.",
-      "displayName": "Register AMA Vehicle",
+      "description": "Registers a new vehicle in the Itonami Torifune fleet with initial operational status and egress posture.",
+      "displayName": "Register Ama Vehicle",
       "operations": [
         {
           "objectTypeApiName": "AmaVehicle",
@@ -494,13 +539,13 @@
         }
       ],
       "parameters": {
-        "batteryCapacityKwh": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BatteryCapacityKwh",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -592,13 +637,22 @@
             }
           }
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "operationalStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationalStatus",
+          "required": true,
           "typeClasses": []
         },
         "registrationDate": {
@@ -608,6 +662,24 @@
           "description": "",
           "displayName": "RegistrationDate",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalEmissionsKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalEmissionsKg",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -628,12 +700,12 @@
           "required": true,
           "typeClasses": []
         },
-        "vehicleModel": {
+        "vehicleTag": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VehicleModel",
+          "displayName": "VehicleTag",
           "required": true,
           "typeClasses": []
         }
@@ -643,7 +715,7 @@
     },
     "run-ascent-simulation": {
       "apiName": "run-ascent-simulation",
-      "description": "Initiates and executes an ascent simulation for a vehicle, recording energy consumption and distance metrics.",
+      "description": "Initiates and executes an ascent simulation for a vehicle, modeling emissions under test conditions.",
       "displayName": "Run Ascent Simulation",
       "operations": [
         {
@@ -652,13 +724,31 @@
         }
       ],
       "parameters": {
-        "completedAt": {
+        "altitudeCeilingM": {
           "dataType": {
-            "type": "timestamp"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "AltitudeCeilingM",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Completed",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -676,15 +766,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "energyConsumedKwh": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EnergyConsumedKwh",
           "required": true,
           "typeClasses": []
         },
@@ -759,21 +840,39 @@
             }
           }
         },
-        "isSuccessful": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsSuccessful",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "simulatedDistanceKm": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "simulatedEmissionsKg": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SimulatedDistanceKm",
+          "displayName": "SimulatedEmissionsKg",
+          "required": true,
+          "typeClasses": []
+        },
+        "simulationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SimulationTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -802,117 +901,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-torifune under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AmaVehicle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,9 +1012,17 @@
       },
       "linkTypes": [
         {
-          "apiName": "carbonBalanceRecords",
+          "apiName": "emissionRecords",
           "cardinality": "MANY",
-          "displayName": "carbonBalanceRecords",
+          "displayName": "emissionRecords",
+          "linkTypeRid": "ri.AmaVehicle.vehicle-emissions.DatomEmission",
+          "objectTypeApiName": "DatomEmission",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "balanceRecords",
+          "cardinality": "MANY",
+          "displayName": "balanceRecords",
           "linkTypeRid": "ri.AmaVehicle.vehicle-carbon-balance.CarbonBalanceRecord",
           "objectTypeApiName": "CarbonBalanceRecord",
           "status": "ACTIVE"
@@ -937,21 +1036,29 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "datomEmissions",
-          "cardinality": "ONE",
-          "displayName": "datomEmissions",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DatomEmission.datom-emission-vehicle.AmaVehicle",
-          "objectTypeApiName": "DatomEmission",
+          "apiName": "ascentSimulations",
+          "cardinality": "MANY",
+          "displayName": "ascentSimulations",
+          "linkTypeRid": "ri.AmaVehicle.vehicle-ascent-simulation.AscentSimulation",
+          "objectTypeApiName": "AscentSimulation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ascentSimulations",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "ascentSimulations",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AscentSimulation.ascent-simulation-vehicle.AmaVehicle",
-          "objectTypeApiName": "AscentSimulation",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-torifune-carbon-to-repository-anchor.AmaVehicle",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-torifune-carbon-to-canonical-parent.AmaVehicle",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -959,8 +1066,8 @@
         "aliases": [],
         "apiName": "AmaVehicle",
         "datasources": [],
-        "description": "An electric vehicle registered in the Torifune fleet, tracked for carbon balance and operational status.",
-        "displayName": "AMA Vehicle",
+        "description": "A registered vehicle in the Itonami Torifune fleet, tracked for emissions and operational status.",
+        "displayName": "Ama Vehicle",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -969,12 +1076,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "batteryCapacityKwh": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "BatteryCapacityKwh",
-            "rid": "ri.AmaVehicle.batteryCapacityKwh",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AmaVehicle.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1041,12 +1148,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.AmaVehicle.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AmaVehicle.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operationalStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperationalStatus",
+            "rid": "ri.AmaVehicle.operationalStatus",
             "status": {
               "type": "active"
             },
@@ -1059,6 +1178,30 @@
             },
             "displayName": "RegistrationDate",
             "rid": "ri.AmaVehicle.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AmaVehicle.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalEmissionsKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalEmissionsKg",
+            "rid": "ri.AmaVehicle.totalEmissionsKg",
             "status": {
               "type": "active"
             },
@@ -1089,12 +1232,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "vehicleModel": {
+          "vehicleTag": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VehicleModel",
-            "rid": "ri.AmaVehicle.vehicleModel",
+            "displayName": "VehicleTag",
+            "rid": "ri.AmaVehicle.vehicleTag",
             "status": {
               "type": "active"
             },
@@ -1111,7 +1254,7 @@
     "AscentSimulation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1120,10 +1263,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "vehicle",
-          "cardinality": "MANY",
-          "displayName": "vehicle",
-          "linkTypeRid": "ri.AscentSimulation.ascent-simulation-vehicle.AmaVehicle",
+          "apiName": "parentVehicle",
+          "cardinality": "ONE",
+          "displayName": "parentVehicle",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AmaVehicle.vehicle-ascent-simulation.AscentSimulation",
           "objectTypeApiName": "AmaVehicle",
           "status": "ACTIVE"
         }
@@ -1132,7 +1276,7 @@
         "aliases": [],
         "apiName": "AscentSimulation",
         "datasources": [],
-        "description": "A simulation run modeling vehicle performance and energy consumption under varying conditions.",
+        "description": "A simulated ascent run for an AmaVehicle, modeling emissions and performance under varying conditions.",
         "displayName": "Ascent Simulation",
         "icon": {
           "color": "#2D72D2",
@@ -1142,12 +1286,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "completedAt": {
+          "altitudeCeilingM": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "CompletedAt",
-            "rid": "ri.AscentSimulation.completedAt",
+            "displayName": "AltitudeCeilingM",
+            "rid": "ri.AscentSimulation.altitudeCeilingM",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AscentSimulation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Completed",
+            "rid": "ri.AscentSimulation.completed",
             "status": {
               "type": "active"
             },
@@ -1172,18 +1340,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.AscentSimulation.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "energyConsumedKwh": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EnergyConsumedKwh",
-            "rid": "ri.AscentSimulation.energyConsumedKwh",
             "status": {
               "type": "active"
             },
@@ -1226,24 +1382,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSuccessful": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSuccessful",
-            "rid": "ri.AscentSimulation.isSuccessful",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AscentSimulation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "simulatedDistanceKm": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AscentSimulation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "simulatedEmissionsKg": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SimulatedDistanceKm",
-            "rid": "ri.AscentSimulation.simulatedDistanceKm",
+            "displayName": "SimulatedEmissionsKg",
+            "rid": "ri.AscentSimulation.simulatedEmissionsKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "simulationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SimulationTimestamp",
+            "rid": "ri.AscentSimulation.simulationTimestamp",
             "status": {
               "type": "active"
             },
@@ -1284,7 +1464,7 @@
     "CarbonBalanceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1293,9 +1473,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "vehicle",
+          "apiName": "parentVehicle",
           "cardinality": "ONE",
-          "displayName": "vehicle",
+          "displayName": "parentVehicle",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.AmaVehicle.vehicle-carbon-balance.CarbonBalanceRecord",
           "objectTypeApiName": "AmaVehicle",
@@ -1314,7 +1494,7 @@
         "aliases": [],
         "apiName": "CarbonBalanceRecord",
         "datasources": [],
-        "description": "A computed carbon balance entry for a vehicle over a given period, used for emissions tracking and offset verification.",
+        "description": "Aggregated carbon balance computation for a vehicle or fleet segment, used for regulatory reporting.",
         "displayName": "Carbon Balance Record",
         "icon": {
           "color": "#2D72D2",
@@ -1324,24 +1504,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "balancePeriodEnd": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "BalancePeriodEnd",
-            "rid": "ri.CarbonBalanceRecord.balancePeriodEnd",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CarbonBalanceRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "balancePeriodStart": {
+          "computationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "BalancePeriodStart",
-            "rid": "ri.CarbonBalanceRecord.balancePeriodStart",
+            "displayName": "ComputationTimestamp",
+            "rid": "ri.CarbonBalanceRecord.computationTimestamp",
             "status": {
               "type": "active"
             },
@@ -1408,24 +1588,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsVerified",
-            "rid": "ri.CarbonBalanceRecord.isVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "netCarbonGrams": {
+          "netBalanceKg": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "NetCarbonGrams",
-            "rid": "ri.CarbonBalanceRecord.netCarbonGrams",
+            "displayName": "NetBalanceKg",
+            "rid": "ri.CarbonBalanceRecord.netBalanceKg",
             "status": {
               "type": "active"
             },
@@ -1434,10 +1602,34 @@
           },
           "offsetCredits": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "OffsetCredits",
             "rid": "ri.CarbonBalanceRecord.offsetCredits",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CarbonBalanceRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CarbonBalanceRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1478,7 +1670,7 @@
     "DatomEmission": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1487,10 +1679,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "vehicle",
-          "cardinality": "MANY",
-          "displayName": "vehicle",
-          "linkTypeRid": "ri.DatomEmission.datom-emission-vehicle.AmaVehicle",
+          "apiName": "parentVehicle",
+          "cardinality": "ONE",
+          "displayName": "parentVehicle",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AmaVehicle.vehicle-emissions.DatomEmission",
           "objectTypeApiName": "AmaVehicle",
           "status": "ACTIVE"
         }
@@ -1499,8 +1692,8 @@
         "aliases": [],
         "apiName": "DatomEmission",
         "datasources": [],
-        "description": "A datom-level emission event in the Kotoba S-form data pipeline, representing a single fact assertion or retraction.",
-        "displayName": "Datom Emission",
+        "description": "A single emission event recorded against an AmaVehicle, capturing carbon output at a point in time.",
+        "displayName": "Datom Emission Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1509,36 +1702,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomEmission.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DatomEmission.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datomAttribute": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatomAttribute",
-            "rid": "ri.DatomEmission.datomAttribute",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datomValue": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatomValue",
-            "rid": "ri.DatomEmission.datomValue",
             "status": {
               "type": "active"
             },
@@ -1557,12 +1738,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "emittedAt": {
+          "emissionAmountKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EmissionAmountKg",
+            "rid": "ri.DatomEmission.emissionAmountKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "emissionTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "EmittedAt",
-            "rid": "ri.DatomEmission.emittedAt",
+            "displayName": "EmissionTimestamp",
+            "rid": "ri.DatomEmission.emissionTimestamp",
             "status": {
               "type": "active"
             },
@@ -1605,12 +1798,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRetraction": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsRetraction",
-            "rid": "ri.DatomEmission.isRetraction",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomEmission.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomEmission.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceType",
+            "rid": "ri.DatomEmission.sourceType",
             "status": {
               "type": "active"
             },
@@ -1651,7 +1868,7 @@
     "DisposalPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1660,9 +1877,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "vehicle",
+          "apiName": "parentVehicle",
           "cardinality": "ONE",
-          "displayName": "vehicle",
+          "displayName": "parentVehicle",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.AmaVehicle.vehicle-disposal-plan.DisposalPlan",
           "objectTypeApiName": "AmaVehicle",
@@ -1673,7 +1890,7 @@
         "aliases": [],
         "apiName": "DisposalPlan",
         "datasources": [],
-        "description": "A plan for end-of-life disposal or recycling of a vehicle, including component recovery targets.",
+        "description": "A plan for decommissioning or repurposing an AmaVehicle, requiring approval before execution.",
         "displayName": "Disposal Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1683,6 +1900,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Approved",
+            "rid": "ri.DisposalPlan.approved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DisposalPlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1755,36 +1996,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.DisposalPlan.isApproved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DisposalPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plannedDisposalDate": {
+          "plannedDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PlannedDisposalDate",
-            "rid": "ri.DisposalPlan.plannedDisposalDate",
+            "displayName": "PlannedDate",
+            "rid": "ri.DisposalPlan.plannedDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recoveryRatePercent": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RecoveryRatePercent",
-            "rid": "ri.DisposalPlan.recoveryRatePercent",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DisposalPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1825,7 +2066,7 @@
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1834,9 +2075,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "carbonBalanceRecord",
+          "apiName": "parentBalanceRecord",
           "cardinality": "ONE",
-          "displayName": "carbonBalanceRecord",
+          "displayName": "parentBalanceRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.CarbonBalanceRecord.carbon-balance-social-post.SocialPost",
           "objectTypeApiName": "CarbonBalanceRecord",
@@ -1847,7 +2088,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A social media post related to fleet operations, carbon milestones, or vehicle lifecycle events.",
+        "description": "A published social media post related to fleet carbon performance or regulatory milestones.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1857,6 +2098,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1875,18 +2128,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SocialPost.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "engagementCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EngagementCount",
-            "rid": "ri.SocialPost.engagementCount",
             "status": {
               "type": "active"
             },
@@ -1929,12 +2170,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.SocialPost.isPublished",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1953,12 +2194,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedAt": {
+          "publishTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PublishedAt",
-            "rid": "ri.SocialPost.publishedAt",
+            "displayName": "PublishTimestamp",
+            "rid": "ri.SocialPost.publishTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "published": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Published",
+            "rid": "ri.SocialPost.published",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1995,54 +2260,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiTorifuneCarbonGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiTorifuneCarbonGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-torifune-carbon-to-repository-anchor.AmaVehicle",
+          "objectTypeApiName": "AmaVehicle",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiTorifuneCarbonDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiTorifuneCarbonDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-torifune-carbon-to-canonical-parent.AmaVehicle",
+          "objectTypeApiName": "AmaVehicle",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTorifune",
-    "description": "Ontology for tracking electric vehicle carbon balance, disposal planning, and social engagement across the Torifune fleet management platform.",
-    "displayName": "Torifune Carbon Balance",
+    "description": "Ontology for tracking AmaVehicle emissions, carbon balance records, disposal plans, and ascent simulations within the Itonami Torifune fleet management domain.",
+    "displayName": "Itonami Torifune Carbon Ledger",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-torifune-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

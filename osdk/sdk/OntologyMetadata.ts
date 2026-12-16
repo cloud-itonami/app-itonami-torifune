@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/torifune-carbon-vehicle-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/itonami-torifune-carbon-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-torifune-v1';
 /**

@@ -17,23 +17,37 @@ import type {
 
 export namespace DisposalPlan {
   export type PropertyKeys =
+    | 'approved'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'disposalMethod'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'plannedDisposalDate'
-    | 'recoveryRatePercent'
+    | 'ontologyVerificationState'
+    | 'plannedDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly vehicle: $SingleLinkAccessor<AmaVehicle>;
+    readonly parentVehicle: $SingleLinkAccessor<AmaVehicle>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Approved'
+     */
+    readonly approved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +87,21 @@ export namespace DisposalPlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedDisposalDate'
+     *   display name: 'PlannedDate'
      */
-    readonly plannedDisposalDate: $PropType['timestamp'] | undefined;
+    readonly plannedDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecoveryRatePercent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recoveryRatePercent: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface DisposalPlan extends $ObjectTypeDefinition {
     strictProps: DisposalPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DisposalPlan';
-    description: 'A plan for end-of-life disposal or recycling of a vehicle, including component recovery targets.';
+    description: 'A plan for decommissioning or repurposing an AmaVehicle, requiring approval before execution.';
     displayName: 'Disposal Plan';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,30 @@ export interface DisposalPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      vehicle: $ObjectMetadata.Link<AmaVehicle, false>;
+      parentVehicle: $ObjectMetadata.Link<AmaVehicle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Approved'
+       */
+      approved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +216,21 @@ export interface DisposalPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedDisposalDate'
+       *   display name: 'PlannedDate'
        */
-      plannedDisposalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      plannedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecoveryRatePercent'
+       *   display name: 'RepositoryAnchorId'
        */
-      recoveryRatePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
